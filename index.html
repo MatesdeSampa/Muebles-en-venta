@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Muebles en venta</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f2ed;
+            color: #333;
+        }
+
+        header {
+            background-color: #493d35;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .contenedor {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .producto {
+            position: relative;
+            overflow: hidden;
+            background-color: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .producto img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .informacion {
+            padding: 22px;
+        }
+
+        .informacion h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .precio {
+            margin: 8px 0;
+            color: #7b4c2f;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .descripcion {
+            min-height: 48px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .boton {
+            display: block;
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 8px;
+            background-color: #25d366;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background-color: #1da851;
+        }
+
+        .vendido {
+            opacity: 0.65;
+        }
+
+        .cartel-vendido {
+            position: absolute;
+            top: 20px;
+            right: -40px;
+            width: 170px;
+            padding: 10px;
+            background-color: #b3261e;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            transform: rotate(40deg);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: #493d35;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 27px;
+            }
+
+            .producto img {
+                height: 230px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Muebles en venta</h1>
+        <p>
+            Muebles y objetos seleccionados en excelente estado
+        </p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="productos">
+
+            <!-- MUEBLE 1 -->
+            <article class="producto">
+
+                <img
+                    src="imagenes/mesa.jpg"
+                    alt="Mesa de comedor de madera"
+                >
+
+                <div class="informacion">
+
+                    <h2>Mesa de comedor</h2>
+
+                    <p class="precio">$ 18.000</p>
+
+                    <p class="descripcion">
+                        Mesa de madera para seis personas.
+                        Excelente estado.
+                    </p>
+
+                    <a
+                        class="boton"
+                        href="https://wa.me/598XXXXXXXX?text=Hola,%20quiero%20consultar%20por%20la%20mesa%20de%20comedor"
+                        target="_blank"
+                    >
+                        Consultar por WhatsApp
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUEBLE 2 -->
+            <article class="producto">
+
+                <img
+                    src="imagenes/sillon.jpg"
+                    alt="Sillón gris de dos cuerpos"
+                >
+
+                <div class="informacion">
+
+                    <h2>Sillón de dos cuerpos</h2>
+
+                    <p class="precio">$ 25.000</p>
+
+                    <p class="descripcion">
+                        Sillón tapizado en color gris.
+                        Muy cómodo y en buen estado.
+                    </p>
+
+                    <a
+                        class="boton"
+                        href="https://wa.me/598XXXXXXXX?text=Hola,%20quiero%20consultar%20por%20el%20sillon"
+                        target="_blank"
+                    >
+                        Consultar por WhatsApp
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUEBLE VENDIDO -->
+            <article class="producto vendido">
+
+                <div class="cartel-vendido">
+                    VENDIDO
+                </div>
+
+                <img
+                    src="imagenes/aparador.jpg"
+                    alt="Aparador de madera"
+                >
+
+                <div class="informacion">
+
+                    <h2>Aparador de madera</h2>
+
+                    <p class="precio">$ 15.000</p>
+
+                    <p class="descripcion">
+                        Aparador con espacio de guardado
+                        y puertas inferiores.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Consultas y coordinación de entrega por WhatsApp
+        </p>
+    </footer>
+
+</body>
+</html>
