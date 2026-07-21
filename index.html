@@ -1,263 +1,256 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Muebles en venta</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #f5f2ed;
-            color: #333;
-        }
-
-        header {
-            background-color: #493d35;
-            color: white;
-            text-align: center;
-            padding: 35px 20px;
-        }
-
-        header h1 {
-            margin: 0 0 10px;
-            font-size: 32px;
-        }
-
-        header p {
-            margin: 0;
-            font-size: 17px;
-        }
-
-        .contenedor {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .productos {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(280px, 1fr)
-            );
-            gap: 25px;
-        }
-
-        .producto {
-            position: relative;
-            overflow: hidden;
-            background-color: white;
-            border-radius: 14px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-        }
-
-        .producto img {
-            display: block;
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-        }
-
-        .informacion {
-            padding: 22px;
-        }
-
-        .informacion h2 {
-            margin-top: 0;
-            margin-bottom: 10px;
-            font-size: 23px;
-        }
-
-        .precio {
-            margin: 8px 0;
-            color: #7b4c2f;
-            font-size: 27px;
-            font-weight: bold;
-        }
-
-        .descripcion {
-            min-height: 48px;
-            line-height: 1.5;
-            color: #555;
-        }
-
-        .boton {
-            display: block;
-            margin-top: 20px;
-            padding: 13px;
-            border-radius: 8px;
-            background-color: #25d366;
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .boton:hover {
-            background-color: #1da851;
-        }
-
-        .vendido {
-            opacity: 0.65;
-        }
-
-        .cartel-vendido {
-            position: absolute;
-            top: 20px;
-            right: -40px;
-            width: 170px;
-            padding: 10px;
-            background-color: #b3261e;
-            color: white;
-            text-align: center;
-            font-weight: bold;
-            transform: rotate(40deg);
-        }
-
-        footer {
-            margin-top: 50px;
-            padding: 25px;
-            background-color: #493d35;
-            color: white;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 27px;
-            }
-
-            .producto img {
-                height: 230px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de muebles en venta">
+  <title>Muebles en venta</title>
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-
 <body>
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <p class="encabezado__etiqueta">CATÁLOGO PARTICULAR</p>
+      <h1>Muebles en venta</h1>
+      <p>Muebles y objetos seleccionados. Consultas y coordinación por WhatsApp.</p>
+    </div>
+  </header>
 
-    <header>
-        <h1>Muebles en venta</h1>
-        <p>
-            Muebles y objetos seleccionados en excelente estado
-        </p>
-    </header>
+  <main class="contenedor">
+    <section class="productos" aria-label="Muebles disponibles">
 
-    <main class="contenedor">
+      <!-- PRODUCTO 1: MESA -->
+      <article class="producto" data-producto="Mesa living">
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Mesa de living">
+            <img src="imagenes/mesa_living/Mesa_arriba.jpg" alt="Mesa living, vista principal">
+          </button>
 
-        <section class="productos">
+          <div class="miniaturas" aria-label="Fotos de Mesa living">
+            <button class="miniatura activa" type="button" data-src="imagenes/mesa_living/Mesa_arriba.jpg" data-alt="Mesa living, vista principal">
+              <img src="imagenes/mesa_living/Mesa_arriba.jpg" alt="Miniatura 1 de Mesa living">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/mesa_living/Mesa_lateral.jpg" data-alt="Mesa living, vista lateral">
+              <img src="imagenes/mesa_living/Mesa_lateral.jpg" alt="Miniatura 2 de Mesa living">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/mesa_living/Mesa_sillas.jpg" data-alt="Mesa living, detalle de la madera">
+              <img src="imagenes/mesa_living/Mesa_sillas.jpg" alt="Miniatura 3 de Mesa living">
+            </button>
+          </div>
+        </div>
 
-            <!-- MUEBLE 1 -->
-            <article class="producto">
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Mesa y silla living</h2>
+            <p class="precio">$ 18.000</p>
+          </div>
+          <p class="descripcion">Mesa de madera para ocho personas, sólida y en excelente estado.</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,80 × 0,90 m</dd></div>
+            <div><dt>Material</dt><dd>Madera</dd></div>
+            <div><dt>Estado</dt><dd>Excelente</dd></div>
+          </dl>
+          <a class="boton-whatsapp" href="https://wa.me/5493412268466?text=Hola,%20quiero%20consultar%20por%20la%20mesa%20de%20comedor" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
 
-                <img
-                    src="imagenes/mesa.jpg"
-                    alt="Mesa de comedor de madera"
-                >
+      <!-- PRODUCTO 2: SILLÓN -->
+      <article class="producto" data-producto="Sillón de dos cuerpos">
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Sillón de dos cuerpos">
+            <img src="imagenes/sillon/sillon_lateral.jpg" alt="Sillón de dos cuerpos, vista principal">
+          </button>
 
-                <div class="informacion">
+          <div class="miniaturas" aria-label="Fotos de Sillón de dos cuerpos">
+            <button class="miniatura activa" type="button" data-src="imagenes/sillon/sillon_lateral.jpg" data-alt="Sillón de dos cuerpos, vista principal">
+              <img src="imagenes/sillon/sillon_lateral.jpg" alt="Miniatura 1 del sillón">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/sillon/sillon_frente.jpg" data-alt="Sillón de dos cuerpos, vista lateral">
+              <img src="imagenes/sillon/sillon_frente.jpg" alt="Miniatura 2 del sillón">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/sillon/sillon_respaldo.jpg" data-alt="Sillón de dos cuerpos, detalle del tapizado">
+              <img src="imagenes/sillon/sillon_respaldo.jpg" alt="Miniatura 3 del sillón">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/sillon/sillon_pufs.jpg" data-alt="Sillón de dos cuerpos, detalle del tapizado">
+              <img src="imagenes/sillon/sillon_pufs.jpg" alt="Miniatura 3 del sillón">
+            </button>
+          </div>
+        </div>
 
-                    <h2>Mesa de comedor</h2>
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Sillón de dos cuerpos</h2>
+            <p class="precio">$ 25.000</p>
+          </div>
+          <p class="descripcion">Sillón tapizado en color gris, cómodo y muy bien conservado.</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,65 × 0,85 m</dd></div>
+            <div><dt>Material</dt><dd>Tela</dd></div>
+            <div><dt>Estado</dt><dd>Muy bueno</dd></div>
+          </dl>
+          <a class="boton-whatsapp" href="https://wa.me/5493412268466?text=Hola,%20quiero%20consultar%20por%20el%20sillon%20de%20dos%20cuerpos" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
 
-                    <p class="precio">$ 18.000</p>
+            <!-- PRODUCTO 4: Mesa Comedor  -->
+      <article class="producto" data-producto="Mesa y sillas Comedor">
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Mesa y sillas comedor">
+            <img src="imagenes/mesa_comedor/Mesa_comedor.jpg" alt="Mesa living, vista principal">
+          </button>
+        <div class="miniaturas" aria-label="Fotos de Mesa y sillas Comedor">
+            <button class="miniatura activa" type="button" data-src="imagenes/mesa_comedor/Mesa_comedor.jpg" data-alt="Mesa comedor, vista principal">
+              <img src="imagenes/mesa_comedor/Mesa_comedor.jpg" alt="Miniatura 1 de la mesa comedor">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/mesa_comedor/Mesa_comedor2.jpg" data-alt="Mesa comedor, vista lateral">
+              <img src="imagenes/mesa_comedor/Mesa_comedor2.jpg" alt="Miniatura 2 de la mesa comedor">
+            </button>
+          </div>
+        </div>
 
-                    <p class="descripcion">
-                        Mesa de madera para seis personas.
-                        Excelente estado.
-                    </p>
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Mesa y sillas comedor</h2>
+            <p class="precio">$ 15.000</p>
+          </div>
+          <p class="descripcion">Juego de comedor con mesa rectangular de madera y seis sillas tapizadas.</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,20 × 0,45 m</dd></div>
+            <div><dt>Material</dt><dd>Madera</dd></div>
+            <div><dt>Estado</dt><dd>Vendido</dd></div>
+          </dl>
+         <a class="boton-whatsapp" href="https://wa.me/5493412268466?text=Hola,%20quiero%20consultar%20por%20el%20sillon%20de%20dos%20cuerpos" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+        </article>
 
-                    <a
-                        class="boton"
-                        href="https://wa.me/598XXXXXXXX?text=Hola,%20quiero%20consultar%20por%20la%20mesa%20de%20comedor"
-                        target="_blank"
-                    >
-                        Consultar por WhatsApp
-                    </a>
+      <!-- PRODUCTO 3: VENDIDO -->
+      <article class="producto producto--vendido" data-producto="Mueble cajonera de madera">
+        <span class="cinta-vendido">VENDIDO</span>
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Cajonera de madera">
+            <img src="imagenes/aparador/Mueble_cajonera.jpg" alt="Cajonera de madera, vista principal">
+          </button>
 
-                </div>
+          <div class="miniaturas" aria-label="Fotos de Cajoner de madera">
+            <button class="miniatura activa" type="button" data-src="imagenes/aparador/Mueble_cajonera.jpg" data-alt="Cajonera de madera, vista principal">
+              <img src="imagenes/aparador/Mueble_cajonera.jpg" alt="Miniatura 1 de la cajonera">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/aparador/Mueble_cajonera2.jpg" data-alt="Cajonera de madera, interior">
+              <img src="imagenes/aparador/Mueble_cajonera2.jpg" alt="Miniatura 2 de la cajonera">
+            </button>
+          
+          </div>
+        </div>
 
-            </article>
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Cajonera de madera</h2>
+            <p class="precio">$ 15.000</p>
+          </div>
+          <p class="descripcion">Mueble de madera amplio y funcional, con dos cajones de gran capacidad y espacios abiertos para organizar o exhibir
+             objetos. Ideal para living, comedor, dormitorio o como mueble para TV..</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,20 × 0,45 m</dd></div>
+            <div><dt>Material</dt><dd>Madera</dd></div>
+            <div><dt>Estado</dt><dd>Vendido</dd></div>
+          </dl>
+        </div>
+      </article>
+
+<!-- PRODUCTO 5: Cama marinera  -->
+      <article class="producto" data-producto="Cama marinera">
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Cama marinera">
+            <img src="imagenes/Cama_marinera/cama_marinera.jpg" alt="Cama marinera, vista principal">
+          </button>
+           <div class="miniaturas" aria-label="Fotos de cama marinera">
+            <button class="miniatura activa" type="button" data-src="imagenes/Cama_marinera/cama_marinera.jpg" data-alt="Cama marinera, vista principal">
+              <img src="imagenes/Cama_marinera/cama_marinera.jpg" alt="Miniatura 1 de la cama marinera">
+            </button>
+           <button class="miniatura" type="button" data-src="imagenes/Cama_marinera/cama_marinera2.jpg" data-alt="Cama marinera, vista lateral">
+              <img src="imagenes/Cama_marinera/cama_marinera2.jpg" alt="Miniatura 2 de la cama marinera">
+            </button>
+          </div>
+        </div>
+
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Cama marinera</h2>
+            <p class="precio">$ 15.000</p>
+          </div>
+          <p class="descripcion">Cama marinera individual completamente tapizada, con respaldo envolvente
+             y cama auxiliar extraíble en la parte inferior, apta para colocar un segundo colchón. Ideal para aprovechar
+              el espacio y disponer de una cama adicional..</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,20 × 0,45 m</dd></div>
+            <div><dt>Material</dt><dd>Madera</dd></div>
+            <div><dt>Estado</dt><dd>Vendido</dd></div>
+          </dl>
+           <a class="boton-whatsapp" href="https://wa.me/5493412268466?text=Hola,%20quiero%20consultar%20por%20el%20sillon%20de%20dos%20cuerpos" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+        </article>
+
+      <!-- PRODUCTO 2: CAMA NIDO -->
+      <article class="producto" data-producto="Cama Nido">
+        <div class="galeria">
+          <button class="foto-principal" type="button" aria-label="Ampliar imagen de Cama nido">
+            <img src="imagenes/Cama_nido/camanido.jpg" alt="Cama nido, vista principal">
+          </button>
+
+          <div class="miniaturas" aria-label="Fotos de Cama nido">
+            <button class="miniatura activa" type="button" data-src="imagenes/Cama_nido/camanido.jpg" data-alt="Cama nido, vista principal">
+              <img src="imagenes/Cama_nido/camanido.jpg" alt="Miniatura 1 de cama nido">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/Cama_nido/camanido2.jpg" data-alt="Cama nido, vista lateral">
+              <img src="imagenes/Cama_nido/camanido2.jpg" alt="Miniatura 2 de cama nido">
+            </button>
+            <button class="miniatura" type="button" data-src="imagenes/cama_nido/camanido3" data-alt="Cama nido, detalle del tapizado">
+              <img src="imagenes/Cama_nido/camanido3.jpg" alt="Miniatura 3 cama nido">
+            </button>
+      
+          </div>
+        </div>
+
+        <div class="informacion">
+          <div class="titulo-precio">
+            <h2>Cama nido</h2>
+            <p class="precio">$ 25.000</p>
+          </div>
+          <p class="descripcion">Cama nido individual de madera clara, con una segunda cama extraíble en la parte inferior. 
+            Práctica y funcional, ideal para dormitorios juveniles, habitaciones de huéspedes o espacios reducidos. 
+            Incluye ambos colchones..</p>
+          <dl class="detalles">
+            <div><dt>Medidas</dt><dd>1,65 × 0,85 m</dd></div>
+            <div><dt>Material</dt><dd>Tela</dd></div>
+            <div><dt>Estado</dt><dd>Muy bueno</dd></div>
+          </dl>
+          <a class="boton-whatsapp" href="https://wa.me/5493412268466?text=Hola,%20quiero%20consultar%20por%20el%20sillon%20de%20dos%20cuerpos" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+        </div>
+      </article>
 
 
-            <!-- MUEBLE 2 -->
-            <article class="producto">
-
-                <img
-                    src="imagenes/sillon.jpg"
-                    alt="Sillón gris de dos cuerpos"
-                >
-
-                <div class="informacion">
-
-                    <h2>Sillón de dos cuerpos</h2>
-
-                    <p class="precio">$ 25.000</p>
-
-                    <p class="descripcion">
-                        Sillón tapizado en color gris.
-                        Muy cómodo y en buen estado.
-                    </p>
-
-                    <a
-                        class="boton"
-                        href="https://wa.me/598XXXXXXXX?text=Hola,%20quiero%20consultar%20por%20el%20sillon"
-                        target="_blank"
-                    >
-                        Consultar por WhatsApp
-                    </a>
-
-                </div>
-
-            </article>
 
 
-            <!-- MUEBLE VENDIDO -->
-            <article class="producto vendido">
 
-                <div class="cartel-vendido">
-                    VENDIDO
-                </div>
 
-                <img
-                    src="imagenes/aparador.jpg"
-                    alt="Aparador de madera"
-                >
 
-                <div class="informacion">
+    </section>
+  </main>
 
-                    <h2>Aparador de madera</h2>
+  <footer class="pie">
+    <p>Consultas y coordinación de entrega por WhatsApp.</p>
+  </footer>
 
-                    <p class="precio">$ 15.000</p>
+  <div class="modal" id="modalGaleria" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galería ampliada">
+    <button class="modal__cerrar" type="button" aria-label="Cerrar galería">×</button>
+    <button class="modal__anterior" type="button" aria-label="Imagen anterior">‹</button>
+    <figure class="modal__contenido">
+      <img id="modalImagen" src="" alt="">
+      <figcaption id="modalTexto"></figcaption>
+    </figure>
+    <button class="modal__siguiente" type="button" aria-label="Imagen siguiente">›</button>
+  </div>
 
-                    <p class="descripcion">
-                        Aparador con espacio de guardado
-                        y puertas inferiores.
-                    </p>
-
-                </div>
-
-            </article>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>
-            Consultas y coordinación de entrega por WhatsApp
-        </p>
-    </footer>
-
+  <script src="js/galeria.js"></script>
 </body>
 </html>
